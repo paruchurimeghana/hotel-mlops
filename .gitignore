@@ -1,0 +1,25 @@
+__pycache__/
+*.pyc
+.venv/
+venv/
+myenv/
+.ipynb_checkpoints/
+.env
+mlruns/
+mlartifacts/
+mlflow.db
+.DS_Store
+.vscode/
+.idea/
+.pytest_cache/
+
+# Candidate models: only the champion is committed
+models/*
+!models/model.pkl
+
+# Pipeline intermediates (re-created by `dvc repro`)
+/data/ingested/
+/data/monitoring/
+/data/processed/*
+!data/processed/train.csv
+!data/processed/test.csv

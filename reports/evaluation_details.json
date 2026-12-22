@@ -19,9 +19,9 @@
     },
     "selection_comparison": {
         "LogisticRegression": {
-            "model_size_mb": 0.005990028381347656,
-            "training_time_seconds": 0.8026142789999966,
-            "prediction_time_ms": 5.571916680000015,
+            "model_size_mb": 0.006028175354003906,
+            "training_time_seconds": 1.843351380999934,
+            "prediction_time_ms": 7.1677778399998715,
             "training_accuracy_pct": 79.58714308544482,
             "validation_accuracy_pct": 79.53770684487607,
             "accuracy_gap_pct": 0.04943624056875251,
@@ -29,9 +29,9 @@
             "status": "eligible_but_below_accuracy_tolerance"
         },
         "KNN": {
-            "model_size_mb": 3.1469030380249023,
-            "training_time_seconds": 0.3650895640000158,
-            "prediction_time_ms": 9.732936699999755,
+            "model_size_mb": 3.3034791946411133,
+            "training_time_seconds": 0.5479492050001227,
+            "prediction_time_ms": 16.979641920001995,
             "training_accuracy_pct": 82.12325546289478,
             "validation_accuracy_pct": 80.52219451493453,
             "accuracy_gap_pct": 1.6010609479602493,
@@ -39,9 +39,9 @@
             "status": "eligible_but_below_accuracy_tolerance"
         },
         "DecisionTree": {
-            "model_size_mb": 0.038086891174316406,
-            "training_time_seconds": 0.8682665280000208,
-            "prediction_time_ms": 5.488077040000121,
+            "model_size_mb": 0.03846931457519531,
+            "training_time_seconds": 1.0955733779999264,
+            "prediction_time_ms": 7.783446560001721,
             "training_accuracy_pct": 83.66376672037191,
             "validation_accuracy_pct": 82.31635765856862,
             "accuracy_gap_pct": 1.3474090618032903,
@@ -49,9 +49,9 @@
             "status": "eligible_but_below_accuracy_tolerance"
         },
         "GaussianNB": {
-            "model_size_mb": 0.0074462890625,
-            "training_time_seconds": 0.4077699210000105,
-            "prediction_time_ms": 5.608048600000188,
+            "model_size_mb": 0.0074787139892578125,
+            "training_time_seconds": 0.5729169580001781,
+            "prediction_time_ms": 8.623608859998058,
             "training_accuracy_pct": 63.392060639313875,
             "validation_accuracy_pct": 63.31576832852278,
             "accuracy_gap_pct": 0.07629231079109644,
@@ -59,9 +59,9 @@
             "status": "eligible_but_below_accuracy_tolerance"
         },
         "RandomForest": {
-            "model_size_mb": 13.992134094238281,
-            "training_time_seconds": 6.1534275319999665,
-            "prediction_time_ms": 17.143093039999258,
+            "model_size_mb": 14.192852020263672,
+            "training_time_seconds": 9.729215723999914,
+            "prediction_time_ms": 25.42826618000163,
             "training_accuracy_pct": 85.79289734437961,
             "validation_accuracy_pct": 83.52869897475918,
             "accuracy_gap_pct": 2.2641983696204306,
@@ -69,9 +69,9 @@
             "status": "finalist_runner_up"
         },
         "HistGradientBoosting": {
-            "model_size_mb": 0.24361133575439453,
-            "training_time_seconds": 4.649300917000005,
-            "prediction_time_ms": 8.079873640001551,
+            "model_size_mb": 0.24991607666015625,
+            "training_time_seconds": 9.60177515800001,
+            "prediction_time_ms": 10.713792000001376,
             "training_accuracy_pct": 85.68864133518052,
             "validation_accuracy_pct": 83.96864675031752,
             "accuracy_gap_pct": 1.7199945848630023,
