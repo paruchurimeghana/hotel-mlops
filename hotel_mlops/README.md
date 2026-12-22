@@ -1,6 +1,6 @@
 # 🏨 Hotel Booking Cancellation – End-to-End MLOps Pipeline
 
-An end-to-end, reproducible MLOps system that predicts whether a hotel booking will be **cancelled**, built on `hotel_bookings.csv` (119,390 bookings, City + Resort hotel). It follows the same architecture as the Iris reference project ([Rahuljanji/Finalized_Class_MLops](https://github.com/Rahuljanji/Finalized_Class_MLops)): **DVC pipeline → Optuna multi-model search → MLflow tracking → rule-based champion selection → test-set quarantine → Streamlit serving → Docker → GitHub Actions CI/CD → drift monitoring → scheduled retraining**.
+An end-to-end, reproducible MLOps system that predicts whether a hotel booking will be **cancelled**, built on `hotel_bookings.csv` (119,390 bookings, City + Resort hotel).  **DVC pipeline → Optuna multi-model search → MLflow tracking → rule-based champion selection → test-set quarantine → Streamlit serving → Docker → GitHub Actions CI/CD → drift monitoring → scheduled retraining**.
 
 ---
 
