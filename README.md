@@ -149,7 +149,7 @@ Open `reports/drift_report.html`, or read `reports/drift_alert.md`. In the commi
 streamlit run app.py
 ```
 Tabs: **Cancellation Risk** (booking form → probability, logged for monitoring), **Model Lineage & Metrics**, **Data Drift & Monitoring**.
-
+Live Demo : https://hotel-mlops-mz7rczfgejkkwxcnbg2o4j.streamlit.app/
 ### Docker
 ```bash
 docker build -t hotel-cancellation-app:latest .
