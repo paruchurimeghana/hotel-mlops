@@ -153,8 +153,7 @@ Tabs: **Cancellation Risk** (booking form → probability, logged for monitoring
 Live Demo : https://hotel-mlops-mz7rczfgejkkwxcnbg2o4j.streamlit.app/
 ### Docker
 ```bash
-docker build -t hotel-cancellation-app:latest .
-docker run -d -p 8501:8501 --name hotel-app hotel-cancellation-app:latest
+docker run -p 8501:8501 meghanaparuchuri23/hotel-cancellation-app:latest
 ```
 
 ---
