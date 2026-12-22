@@ -1,51 +1,51 @@
 {
-    "timestamp": "2026-12-09T04:24:19.440648+00:00",
+    "timestamp": "2026-12-22T10:03:28.413122+00:00",
     "reference_samples": 69782,
     "current_samples": 200,
     "total_features": 12,
-    "drifted_features": 0,
-    "drift_share_pct": 0.0,
-    "dataset_drift_detected": false,
+    "drifted_features": 8,
+    "drift_share_pct": 66.67,
+    "dataset_drift_detected": true,
     "dataset_drift_threshold_pct": 50.0,
     "features": {
         "lead_time": {
             "type": "numeric",
             "test": "ks_2samp",
-            "drift_detected": false,
-            "p_value": 0.4921715362375376,
-            "statistic": 0.05820154194491417,
+            "drift_detected": true,
+            "p_value": 2.1469604522477078e-111,
+            "statistic": 0.7371528474391676,
             "threshold": 0.05,
             "reference_mean": 79.74653922214898,
             "reference_std": 85.86570898750195,
-            "current_mean": 75.23,
-            "current_std": 84.34990871364354,
-            "mean_shift": -4.516539222148978
+            "current_mean": 255.43,
+            "current_std": 151.83117301792805,
+            "mean_shift": 175.68346077785102
         },
         "adr": {
             "type": "numeric",
             "test": "ks_2samp",
-            "drift_detected": false,
-            "p_value": 0.18497752789948707,
-            "statistic": 0.07648720300363993,
+            "drift_detected": true,
+            "p_value": 2.3062583620955473e-55,
+            "statistic": 0.5423769740047576,
             "threshold": 0.05,
             "reference_mean": 106.61813920495257,
             "reference_std": 51.88852193188225,
-            "current_mean": 101.7632,
-            "current_std": 52.66039585646883,
-            "mean_shift": -4.854939204952572
+            "current_mean": 192.6447,
+            "current_std": 78.99047072849991,
+            "mean_shift": 86.02656079504743
         },
         "total_nights": {
             "type": "numeric",
             "test": "ks_2samp",
-            "drift_detected": false,
-            "p_value": 0.4292918780338226,
-            "statistic": 0.061150869851824274,
+            "drift_detected": true,
+            "p_value": 8.370203024882009e-64,
+            "statistic": 0.5789484394256398,
             "threshold": 0.05,
             "reference_mean": 3.6259207245421456,
             "reference_std": 2.735219985873041,
-            "current_mean": 3.64,
+            "current_mean": 6.64,
             "current_std": 3.3422148345072014,
-            "mean_shift": 0.014079275457854479
+            "mean_shift": 3.014079275457854
         },
         "total_guests": {
             "type": "numeric",
@@ -76,28 +76,28 @@
         "booking_changes": {
             "type": "numeric",
             "test": "ks_2samp",
-            "drift_detected": false,
-            "p_value": 0.47952898835003155,
-            "statistic": 0.058778481556848394,
+            "drift_detected": true,
+            "p_value": 6.728956332672259e-114,
+            "statistic": 0.7437784815568484,
             "threshold": 0.05,
             "reference_mean": 0.26773379954716114,
             "reference_std": 0.7055438439783221,
-            "current_mean": 0.33,
-            "current_std": 0.6863672486358888,
-            "mean_shift": 0.06226620045283887
+            "current_mean": 2.43,
+            "current_std": 1.6263763402115758,
+            "mean_shift": 2.162266200452839
         },
         "total_of_special_requests": {
             "type": "numeric",
             "test": "ks_2samp",
-            "drift_detected": false,
-            "p_value": 0.9808851406273623,
-            "statistic": 0.03237883694935656,
+            "drift_detected": true,
+            "p_value": 4.626430900734736e-46,
+            "statistic": 0.4976211630506434,
             "threshold": 0.05,
             "reference_mean": 0.6989768135049154,
             "reference_std": 0.8326364559161918,
-            "current_mean": 0.745,
-            "current_std": 0.8717654501068506,
-            "mean_shift": 0.046023186495084634
+            "current_mean": 0.0,
+            "current_std": 0.0,
+            "mean_shift": -0.6989768135049154
         },
         "days_in_waiting_list": {
             "type": "numeric",
@@ -127,38 +127,38 @@
         "deposit_type": {
             "type": "categorical",
             "test": "chi2_contingency",
-            "drift_detected": false,
-            "p_value": 0.8039542761852616,
-            "statistic": 0.4364257636733909,
+            "drift_detected": true,
+            "p_value": 0.0,
+            "statistic": 7442.777333544606,
             "threshold": 0.05,
             "reference_top": "No Deposit",
             "reference_top_share": 0.9872030036399071,
-            "current_top": "No Deposit",
-            "current_top_share": 0.985
+            "current_top": "Non Refund",
+            "current_top_share": 0.72
         },
         "market_segment": {
             "type": "categorical",
             "test": "chi2_contingency",
-            "drift_detected": false,
-            "p_value": 0.9904989895032115,
-            "statistic": 1.2183182628797697,
+            "drift_detected": true,
+            "p_value": 2.0779515133814064e-250,
+            "statistic": 1179.3341074174177,
             "threshold": 0.05,
             "reference_top": "Online TA",
             "reference_top_share": 0.5906824109369179,
-            "current_top": "Online TA",
-            "current_top_share": 0.57
+            "current_top": "Groups",
+            "current_top_share": 0.625
         },
         "customer_type": {
             "type": "categorical",
             "test": "chi2_contingency",
-            "drift_detected": false,
-            "p_value": 0.8861430862153166,
-            "statistic": 0.6446320839596228,
+            "drift_detected": true,
+            "p_value": 7.037187767293451e-110,
+            "statistic": 508.4500093873979,
             "threshold": 0.05,
             "reference_top": "Transient",
             "reference_top_share": 0.8240233871198877,
-            "current_top": "Transient",
-            "current_top_share": 0.815
+            "current_top": "Transient-Party",
+            "current_top_share": 0.68
         }
     }
 }

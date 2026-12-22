@@ -144,22 +144,45 @@ stages:
           tuning_sample_size: 15000
           n_jobs: -1
     outs:
-    - path: models
+    - path: models/DecisionTree.pkl
       hash: md5
-      md5: 0571b5934950caf5c39ea45923a54d8b.dir
-      size: 18924846
-      nfiles: 7
+      md5: f7851aa9d862ce89b9b7f9fe86c46f4b
+      size: 40338
+    - path: models/GaussianNB.pkl
+      hash: md5
+      md5: fbadd144c91bd96ec447bb2843e55786
+      size: 7845
+    - path: models/HistGradientBoosting.pkl
+      hash: md5
+      md5: f653d0c679af49bcc1acaadde90592e6
+      size: 262057
+    - path: models/KNN.pkl
+      hash: md5
+      md5: c6aeb6032dae7a05e2fba4a190929791
+      size: 3463949
+    - path: models/LogisticRegression.pkl
+      hash: md5
+      md5: e7251276455d9c5a29b14fed332d5166
+      size: 6323
+    - path: models/RandomForest.pkl
+      hash: md5
+      md5: 8211cb694dca6eaec6511dbde7915e6a
+      size: 14882284
+    - path: models/model.pkl
+      hash: md5
+      md5: f653d0c679af49bcc1acaadde90592e6
+      size: 262057
     - path: reports/model_comparison.csv
       hash: md5
-      md5: 5a279e8e004279dcb3c1c48bef65957b
-      size: 603
+      md5: 98b3b4a6a05cd017f3396562cab9ee74
+      size: 599
     - path: reports/model_comparison.md
       hash: md5
-      md5: b175ee52058113ffe70598a39c5e1736
-      size: 839
+      md5: 496d370378ff07c16684b28c338a3127
+      size: 835
     - path: reports/model_selection.json
       hash: md5
-      md5: bb7f2f6a0193bd174dbe003568003d70
+      md5: f380f2bb8809e36174a4376d501ebcab
       size: 5672
   model_evaluation:
     cmd: python -m src.model_evaluation
@@ -174,12 +197,12 @@ stages:
       size: 34904
     - path: models
       hash: md5
-      md5: 0571b5934950caf5c39ea45923a54d8b.dir
-      size: 18924846
+      md5: 074247d47b96cb00f644e392e2f66d02.dir
+      size: 18924853
       nfiles: 7
     - path: reports/model_selection.json
       hash: md5
-      md5: bb7f2f6a0193bd174dbe003568003d70
+      md5: f380f2bb8809e36174a4376d501ebcab
       size: 5672
     - path: src/features.py
       hash: md5
@@ -196,9 +219,9 @@ stages:
     outs:
     - path: reports/evaluation_details.json
       hash: md5
-      md5: a793c0a1033ff7138fc4042ea98c7aa6
-      size: 7386
+      md5: 7c618bdce458a28a7b04d7fdff6740f7
+      size: 7389
     - path: reports/metrics.json
       hash: md5
-      md5: 004286905e376caf2d13f3e06939710c
+      md5: 2d09080394a903e3e70878167a4fc945
       size: 752
