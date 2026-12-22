@@ -22,8 +22,10 @@ stages:
       - random_state
       - data.cleaning
     outs:
-      - data/processed/train.csv
-      - data/processed/test.csv
+      - data/processed/train.csv:
+          cache: false
+      - data/processed/test.csv:
+          cache: false
 
   feature_engineering:
     cmd: python -m src.feature_engineering
@@ -58,10 +60,20 @@ stages:
       - selection
       - measurement
     outs:
-      - models
-      - reports/model_selection.json
-      - reports/model_comparison.csv
-      - reports/model_comparison.md
+      - models/LogisticRegression.pkl
+      - models/KNN.pkl
+      - models/DecisionTree.pkl
+      - models/GaussianNB.pkl
+      - models/RandomForest.pkl
+      - models/HistGradientBoosting.pkl
+      - models/model.pkl:
+          cache: false
+      - reports/model_selection.json:
+          cache: false
+      - reports/model_comparison.csv:
+          cache: false
+      - reports/model_comparison.md:
+          cache: false
 
   model_evaluation:
     cmd: python -m src.model_evaluation
