@@ -1,0 +1,91 @@
+# ---------------------------------------------------------------
+# Global settings
+# ---------------------------------------------------------------
+test_size: 0.2
+random_state: 42
+cv_folds: 5
+n_trials: 20
+experiment_name: Hotel_Cancellation_DVC_Pipeline
+
+# Binary target: 1 = booking was cancelled, 0 = guest stayed.
+target: is_canceled
+
+# ---------------------------------------------------------------
+# Data handling
+# ---------------------------------------------------------------
+data:
+  # Columns removed at ingestion.
+  #  - reservation_status / reservation_status_date : restate the target
+  #    (status 'Canceled'/'No-Show' <=> is_canceled = 1) => direct leakage.
+  #  - assigned_room_type : assigned at/after check-in, not known at booking.
+  #  - arrival_date_year / _week_number / _day_of_month : year cannot
+  #    generalise to future dates; week and day are redundant with the month.
+  drop_columns:
+    - reservation_status
+    - reservation_status_date
+    - assigned_room_type
+    - arrival_date_year
+    - arrival_date_week_number
+    - arrival_date_day_of_month
+
+  # Row-level cleaning applied before the split (exact duplicates are already
+  # removed at ingestion, measured on all original columns).
+  cleaning:
+    drop_zero_guest_rows: true
+    adr_min: 0.0
+    adr_max: 1000.0
+
+# ---------------------------------------------------------------
+# Feature encoding (lives inside the sklearn Pipeline)
+# ---------------------------------------------------------------
+features:
+  # Categories rarer than this share of the training rows are pooled into an
+  # "infrequent" bucket (keeps country / agent one-hot encodings compact).
+  onehot_min_frequency: 0.01
+
+# ---------------------------------------------------------------
+# Training budget
+# ---------------------------------------------------------------
+training:
+  # Optuna searches run cross-validation on a stratified sample of the
+  # training split (full data would make 6 models x n_trials too slow).
+  # The best configuration is then re-validated with CV on the FULL training
+  # split and refit on all of it. The test split is never touched here.
+  tuning_sample_size: 15000
+  n_jobs: -1
+
+# ---------------------------------------------------------------
+# Automated multi-criteria champion selection
+# ---------------------------------------------------------------
+selection:
+  # Rule 1 - hard filter: (train accuracy - validation accuracy), in
+  # percentage points, must be STRICTLY below this value.
+  max_accuracy_gap_pct: 5.0
+
+  # Rule 2 - validation accuracy is the primary criterion. Eligible models
+  # within this many percentage points of the best eligible validation
+  # accuracy are treated as equally accurate "finalists".
+  accuracy_tolerance_pct: 1.0
+
+  # Rules 3-5 - among finalists, lower is better. Each criterion is
+  # min-max normalised across finalists (0 = best, 1 = worst) and combined
+  # with these weights. Order of importance: size > train time > predict time.
+  weights:
+    model_size_mb: 0.4
+    training_time_seconds: 0.3
+    prediction_time_ms: 0.3
+
+  # If NO model passes the gap rule: "smallest_gap" picks the model with the
+  # smallest gap (and logs a warning); "error" stops the pipeline.
+  fallback_if_none_eligible: smallest_gap
+
+  # Search objective: trials whose CV train/val gap is >= the threshold are
+  # penalised so Optuna steers toward low-overfitting configurations.
+  gap_penalty_in_search: true
+  gap_penalty_weight: 1.0
+
+# Timing measurement settings
+measurement:
+  training_time_repeats: 3        # final fit repeated N times, median reported
+  prediction_n_samples: 50        # single-row predictions per repetition
+  prediction_repeats: 5           # repetitions, median reported

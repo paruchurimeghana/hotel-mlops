@@ -1,0 +1,148 @@
+{
+    "LogisticRegression": {
+        "best_params": {
+            "scaler_type": "standard",
+            "C": 0.10548110679898491
+        },
+        "model_size_mb": 0.005990028381347656,
+        "training_time_seconds": 0.8026142789999966,
+        "prediction_time_ms": 5.571916680000015,
+        "training_accuracy_pct": 79.58714308544482,
+        "validation_accuracy_pct": 79.53770684487607,
+        "accuracy_gap_pct": 0.04943624056875251,
+        "search_time_seconds": 19.669620513916016,
+        "model_path": "models/LogisticRegression.pkl",
+        "eligible": true,
+        "status": "eligible_but_below_accuracy_tolerance"
+    },
+    "KNN": {
+        "best_params": {
+            "scaler_type": "standard",
+            "n_neighbors": 25,
+            "weights": "uniform"
+        },
+        "model_size_mb": 3.1469030380249023,
+        "training_time_seconds": 0.3650895640000158,
+        "prediction_time_ms": 9.732936699999755,
+        "training_accuracy_pct": 82.12325546289478,
+        "validation_accuracy_pct": 80.52219451493453,
+        "accuracy_gap_pct": 1.6010609479602493,
+        "search_time_seconds": 85.603506565094,
+        "model_path": "models/KNN.pkl",
+        "eligible": true,
+        "status": "eligible_but_below_accuracy_tolerance"
+    },
+    "DecisionTree": {
+        "best_params": {
+            "scaler_type": "standard",
+            "criterion": "log_loss",
+            "max_depth": 15,
+            "min_samples_split": 32,
+            "min_samples_leaf": 30,
+            "max_features": null
+        },
+        "model_size_mb": 0.038086891174316406,
+        "training_time_seconds": 0.8682665280000208,
+        "prediction_time_ms": 5.488077040000121,
+        "training_accuracy_pct": 83.66376672037191,
+        "validation_accuracy_pct": 82.31635765856862,
+        "accuracy_gap_pct": 1.3474090618032903,
+        "search_time_seconds": 17.131067514419556,
+        "model_path": "models/DecisionTree.pkl",
+        "eligible": true,
+        "status": "eligible_but_below_accuracy_tolerance"
+    },
+    "GaussianNB": {
+        "best_params": {
+            "scaler_type": "minmax",
+            "var_smoothing": 0.009432997522412287
+        },
+        "model_size_mb": 0.0074462890625,
+        "training_time_seconds": 0.4077699210000105,
+        "prediction_time_ms": 5.608048600000188,
+        "training_accuracy_pct": 63.392060639313875,
+        "validation_accuracy_pct": 63.31576832852278,
+        "accuracy_gap_pct": 0.07629231079109644,
+        "search_time_seconds": 14.186756372451782,
+        "model_path": "models/GaussianNB.pkl",
+        "eligible": true,
+        "status": "eligible_but_below_accuracy_tolerance"
+    },
+    "RandomForest": {
+        "best_params": {
+            "scaler_type": "standard",
+            "n_estimators": 200,
+            "criterion": "entropy",
+            "max_depth": 20,
+            "min_samples_split": 15,
+            "min_samples_leaf": 4,
+            "max_features": "sqrt",
+            "bootstrap": true
+        },
+        "model_size_mb": 13.992134094238281,
+        "training_time_seconds": 6.1534275319999665,
+        "prediction_time_ms": 17.143093039999258,
+        "training_accuracy_pct": 85.79289734437961,
+        "validation_accuracy_pct": 83.52869897475918,
+        "accuracy_gap_pct": 2.2641983696204306,
+        "search_time_seconds": 105.08346152305603,
+        "model_path": "models/RandomForest.pkl",
+        "eligible": true,
+        "selection_cost": 1.0,
+        "status": "finalist_runner_up",
+        "finalist_rank": 2
+    },
+    "HistGradientBoosting": {
+        "best_params": {
+            "scaler_type": "minmax",
+            "learning_rate": 0.13563092984672628,
+            "max_iter": 350,
+            "max_depth": 10,
+            "max_leaf_nodes": 18,
+            "min_samples_leaf": 84,
+            "l2_regularization": 1.1036250149900698e-07
+        },
+        "model_size_mb": 0.24361133575439453,
+        "training_time_seconds": 4.649300917000005,
+        "prediction_time_ms": 8.079873640001551,
+        "training_accuracy_pct": 85.68864133518052,
+        "validation_accuracy_pct": 83.96864675031752,
+        "accuracy_gap_pct": 1.7199945848630023,
+        "search_time_seconds": 94.42028856277466,
+        "model_path": "models/HistGradientBoosting.pkl",
+        "eligible": true,
+        "selection_cost": 0.0,
+        "status": "champion",
+        "finalist_rank": 1
+    },
+    "champion": {
+        "model_name": "HistGradientBoosting",
+        "best_cv_accuracy": 0.8396864675031752,
+        "display_name": "Hist Gradient Boosting",
+        "criteria": {
+            "model_size_mb": 0.24361133575439453,
+            "training_time_seconds": 4.649300917000005,
+            "prediction_time_ms": 8.079873640001551,
+            "training_accuracy_pct": 85.68864133518052,
+            "validation_accuracy_pct": 83.96864675031752,
+            "accuracy_gap_pct": 1.7199945848630023
+        },
+        "explanation": "Hist Gradient Boosting selected: passed gap rule (< 5.0%); 2 finalist(s) within 1.0 pp of best validation accuracy (83.97%); lowest weighted size/train-time/predict-time cost."
+    },
+    "champion_model_path": "models/model.pkl",
+    "selection_policy": {
+        "max_accuracy_gap_pct (strictly below)": 5.0,
+        "accuracy_tolerance_pct": 1.0,
+        "weights": {
+            "model_size_mb": 0.4,
+            "training_time_seconds": 0.3,
+            "prediction_time_ms": 0.3
+        },
+        "fallback_used": false,
+        "finalist_ranking": [
+            "HistGradientBoosting",
+            "RandomForest"
+        ],
+        "selection_data": "training data only (CV validation); test set untouched"
+    }
+}

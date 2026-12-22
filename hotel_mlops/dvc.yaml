@@ -1,0 +1,83 @@
+stages:
+  data_ingestion:
+    cmd: python -m src.data_ingestion
+    deps:
+      - src/data_ingestion.py
+      - src/features.py
+      - data/raw/hotel_bookings.csv
+    params:
+      - target
+      - data.drop_columns
+    outs:
+      - data/ingested/hotel_bookings.csv
+
+  data_preprocessing:
+    cmd: python -m src.data_preprocessing
+    deps:
+      - src/data_preprocessing.py
+      - data/ingested/hotel_bookings.csv
+    params:
+      - target
+      - test_size
+      - random_state
+      - data.cleaning
+    outs:
+      - data/processed/train.csv
+      - data/processed/test.csv
+
+  feature_engineering:
+    cmd: python -m src.feature_engineering
+    deps:
+      - src/feature_engineering.py
+      - src/features.py
+      - data/processed/train.csv
+      - data/processed/test.csv
+    params:
+      - target
+    outs:
+      - data/processed/X_train.csv
+      - data/processed/X_test.csv
+      - data/processed/y_train.csv
+      - data/processed/y_test.csv
+
+  model_building:
+    cmd: python -m src.model_building
+    deps:
+      - src/model_building.py
+      - src/features.py
+      - data/processed/X_train.csv
+      - data/processed/y_train.csv
+    params:
+      - target
+      - random_state
+      - cv_folds
+      - n_trials
+      - experiment_name
+      - features
+      - training
+      - selection
+      - measurement
+    outs:
+      - models
+      - reports/model_selection.json
+      - reports/model_comparison.csv
+      - reports/model_comparison.md
+
+  model_evaluation:
+    cmd: python -m src.model_evaluation
+    deps:
+      - src/model_evaluation.py
+      - src/features.py
+      - models
+      - reports/model_selection.json
+      - data/processed/X_test.csv
+      - data/processed/y_test.csv
+    params:
+      - target
+      - experiment_name
+    metrics:
+      - reports/metrics.json:
+          cache: false
+    outs:
+      - reports/evaluation_details.json:
+          cache: false

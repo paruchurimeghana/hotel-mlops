@@ -1,0 +1,204 @@
+schema: '2.0'
+stages:
+  data_ingestion:
+    cmd: python -m src.data_ingestion
+    deps:
+    - path: data/raw/hotel_bookings.csv
+      hash: md5
+      md5: 5bf588c5a949443e021fb7c847d31b27
+      size: 16855599
+    - path: src/data_ingestion.py
+      hash: md5
+      md5: 45f7cabb432dc74a8dfb42a0ff27ba99
+      size: 2077
+    - path: src/features.py
+      hash: md5
+      md5: 84ea00a497cf4680f323d472550d8bb0
+      size: 6126
+    params:
+      params.yaml:
+        data.drop_columns:
+        - reservation_status
+        - reservation_status_date
+        - assigned_room_type
+        - arrival_date_year
+        - arrival_date_week_number
+        - arrival_date_day_of_month
+        target: is_canceled
+    outs:
+    - path: data/ingested/hotel_bookings.csv
+      hash: md5
+      md5: 8882ade379123f0ee6690fd9775144cb
+      size: 9462085
+  data_preprocessing:
+    cmd: python -m src.data_preprocessing
+    deps:
+    - path: data/ingested/hotel_bookings.csv
+      hash: md5
+      md5: 8882ade379123f0ee6690fd9775144cb
+      size: 9462085
+    - path: src/data_preprocessing.py
+      hash: md5
+      md5: 851f43d90ad55edfad024863359abcc4
+      size: 1998
+    params:
+      params.yaml:
+        data.cleaning:
+          drop_zero_guest_rows: true
+          adr_min: 0.0
+          adr_max: 1000.0
+        random_state: 42
+        target: is_canceled
+        test_size: 0.2
+    outs:
+    - path: data/processed/test.csv
+      hash: md5
+      md5: 9035081d0de719635f6e87e86619122a
+      size: 1889237
+    - path: data/processed/train.csv
+      hash: md5
+      md5: afb51a0cdf1e5865749e543ed1d37f73
+      size: 7555322
+  feature_engineering:
+    cmd: python -m src.feature_engineering
+    deps:
+    - path: data/processed/test.csv
+      hash: md5
+      md5: 9035081d0de719635f6e87e86619122a
+      size: 1889237
+    - path: data/processed/train.csv
+      hash: md5
+      md5: afb51a0cdf1e5865749e543ed1d37f73
+      size: 7555322
+    - path: src/feature_engineering.py
+      hash: md5
+      md5: a7cd69f4629f6dc38881adb68d629dca
+      size: 1783
+    - path: src/features.py
+      hash: md5
+      md5: 84ea00a497cf4680f323d472550d8bb0
+      size: 6126
+    params:
+      params.yaml:
+        target: is_canceled
+    outs:
+    - path: data/processed/X_test.csv
+      hash: md5
+      md5: 786d360f400b9bb1737d5f431169efe0
+      size: 2670031
+    - path: data/processed/X_train.csv
+      hash: md5
+      md5: c75748578edb3fe8906e87e3e8ec05a3
+      size: 10675958
+    - path: data/processed/y_test.csv
+      hash: md5
+      md5: 3481dc666661270fa92064f00270a688
+      size: 34904
+    - path: data/processed/y_train.csv
+      hash: md5
+      md5: 53a22050455b23180145c127af7ee70c
+      size: 139576
+  model_building:
+    cmd: python -m src.model_building
+    deps:
+    - path: data/processed/X_train.csv
+      hash: md5
+      md5: c75748578edb3fe8906e87e3e8ec05a3
+      size: 10675958
+    - path: data/processed/y_train.csv
+      hash: md5
+      md5: 53a22050455b23180145c127af7ee70c
+      size: 139576
+    - path: src/features.py
+      hash: md5
+      md5: 84ea00a497cf4680f323d472550d8bb0
+      size: 6126
+    - path: src/model_building.py
+      hash: md5
+      md5: def6f0cb07705a4a567fe60834ee7a04
+      size: 24199
+    params:
+      params.yaml:
+        cv_folds: 5
+        experiment_name: Hotel_Cancellation_DVC_Pipeline
+        features:
+          onehot_min_frequency: 0.01
+        measurement:
+          training_time_repeats: 3
+          prediction_n_samples: 50
+          prediction_repeats: 5
+        n_trials: 20
+        random_state: 42
+        selection:
+          max_accuracy_gap_pct: 5.0
+          accuracy_tolerance_pct: 1.0
+          weights:
+            model_size_mb: 0.4
+            training_time_seconds: 0.3
+            prediction_time_ms: 0.3
+          fallback_if_none_eligible: smallest_gap
+          gap_penalty_in_search: true
+          gap_penalty_weight: 1.0
+        target: is_canceled
+        training:
+          tuning_sample_size: 15000
+          n_jobs: -1
+    outs:
+    - path: models
+      hash: md5
+      md5: a67bb9f6e85a68a62d9271d96e3c0a19.dir
+      size: 18536499
+      nfiles: 7
+    - path: reports/model_comparison.csv
+      hash: md5
+      md5: 3e7e8faaa675feaa8bc88d49513dc488
+      size: 600
+    - path: reports/model_comparison.md
+      hash: md5
+      md5: b58318aefe462645d1280b54c25efcd4
+      size: 836
+    - path: reports/model_selection.json
+      hash: md5
+      md5: c34156085e879cc5fcc89e0c0cc2f0cc
+      size: 5667
+  model_evaluation:
+    cmd: python -m src.model_evaluation
+    deps:
+    - path: data/processed/X_test.csv
+      hash: md5
+      md5: 786d360f400b9bb1737d5f431169efe0
+      size: 2670031
+    - path: data/processed/y_test.csv
+      hash: md5
+      md5: 3481dc666661270fa92064f00270a688
+      size: 34904
+    - path: models
+      hash: md5
+      md5: a67bb9f6e85a68a62d9271d96e3c0a19.dir
+      size: 18536499
+      nfiles: 7
+    - path: reports/model_selection.json
+      hash: md5
+      md5: c34156085e879cc5fcc89e0c0cc2f0cc
+      size: 5667
+    - path: src/features.py
+      hash: md5
+      md5: 84ea00a497cf4680f323d472550d8bb0
+      size: 6126
+    - path: src/model_evaluation.py
+      hash: md5
+      md5: 5f1b9838803b4ee534ac1469af19a41c
+      size: 7450
+    params:
+      params.yaml:
+        experiment_name: Hotel_Cancellation_DVC_Pipeline
+        target: is_canceled
+    outs:
+    - path: reports/evaluation_details.json
+      hash: md5
+      md5: 9cbfbfe3872eb89322429f05e13df8ef
+      size: 7382
+    - path: reports/metrics.json
+      hash: md5
+      md5: a1eb9c7c3e00051e08dbd53a1d5bc6e5
+      size: 752

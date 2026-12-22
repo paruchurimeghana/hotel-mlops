@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <title>Hotel Cancellation - Data Drift Monitoring</title>
+    <style>
+        body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background:#f8fafc; margin:0; padding:24px; color:#1e293b; }
+        .container { max-width: 900px; margin: 0 auto; }
+        .header { background:white; padding:24px; border-radius:12px; border:1px solid #e2e8f0; margin-bottom:24px; }
+        .badge { display:inline-block; padding:6px 14px; border-radius:16px; color:white; font-weight:bold; font-size:14px; background:#10b981; }
+        .stats { display:grid; grid-template-columns:repeat(4,1fr); gap:16px; margin-top:16px; }
+        .stat-card { background:#f1f5f9; padding:12px; border-radius:8px; text-align:center; }
+        .stat-num { font-size:20px; font-weight:bold; color:#0f172a; }
+        .stat-label { font-size:12px; color:#64748b; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <div style="display:flex;justify-content:space-between;align-items:center;">
+                <div>
+                    <h1 style="margin:0 0 6px 0;font-size:24px;">🏨 Production Data Drift Report</h1>
+                    <div style="color:#64748b;font-size:13px;">Analyzed at: 2026-12-09T04:24:19.440648+00:00</div>
+                </div>
+                <div class="badge">DISTRIBUTION HEALTHY</div>
+            </div>
+            <div class="stats">
+                <div class="stat-card"><div class="stat-num">69782</div><div class="stat-label">Reference Samples</div></div>
+                <div class="stat-card"><div class="stat-num">200</div><div class="stat-label">Production Logs</div></div>
+                <div class="stat-card"><div class="stat-num">0 / 12</div><div class="stat-label">Drifted Features</div></div>
+                <div class="stat-card"><div class="stat-num">0.0%</div><div class="stat-label">Drift Share</div></div>
+            </div>
+        </div>
+        <h2 style="font-size:18px;margin-bottom:12px;">Feature Drift Tests (KS for numeric, chi-square for categorical)</h2>
+        
+        <div style="border:1px solid #e2e8f0;border-radius:8px;padding:16px;margin-bottom:12px;background:white;">
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+                <strong style="font-size:16px;color:#1e293b;">lead_time
+                  <span style="font-weight:normal;color:#64748b;font-size:12px;">(ks_2samp)</span></strong>
+                <span style="background:#10b981;color:white;padding:3px 10px;border-radius:12px;font-weight:bold;font-size:12px;">PASS</span>
+            </div>
+            <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:8px;font-size:13px;color:#64748b;">
+                <div>p-value: <b style="color:#0f172a;">0.4922</b></div>
+                <div>statistic: <b style="color:#0f172a;">0.0582</b></div>
+                <div>Reference: <b style="color:#0f172a;">79.75 (±85.87)</b></div>
+                <div>Production: <b style="color:#0f172a;">75.23 (±84.35)</b></div>
+            </div>
+        </div>
+        
+        <div style="border:1px solid #e2e8f0;border-radius:8px;padding:16px;margin-bottom:12px;background:white;">
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+                <strong style="font-size:16px;color:#1e293b;">adr
+                  <span style="font-weight:normal;color:#64748b;font-size:12px;">(ks_2samp)</span></strong>
+                <span style="background:#10b981;color:white;padding:3px 10px;border-radius:12px;font-weight:bold;font-size:12px;">PASS</span>
+            </div>
+            <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:8px;font-size:13px;color:#64748b;">
+                <div>p-value: <b style="color:#0f172a;">0.1850</b></div>
+                <div>statistic: <b style="color:#0f172a;">0.0765</b></div>
+                <div>Reference: <b style="color:#0f172a;">106.62 (±51.89)</b></div>
+                <div>Production: <b style="color:#0f172a;">101.76 (±52.66)</b></div>
+            </div>
+        </div>
+        
+        <div style="border:1px solid #e2e8f0;border-radius:8px;padding:16px;margin-bottom:12px;background:white;">
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+                <strong style="font-size:16px;color:#1e293b;">total_nights
+                  <span style="font-weight:normal;color:#64748b;font-size:12px;">(ks_2samp)</span></strong>
+                <span style="background:#10b981;color:white;padding:3px 10px;border-radius:12px;font-weight:bold;font-size:12px;">PASS</span>
+            </div>
+            <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:8px;font-size:13px;color:#64748b;">
+                <div>p-value: <b style="color:#0f172a;">0.4293</b></div>
+                <div>statistic: <b style="color:#0f172a;">0.0612</b></div>
+                <div>Reference: <b style="color:#0f172a;">3.63 (±2.74)</b></div>
+                <div>Production: <b style="color:#0f172a;">3.64 (±3.34)</b></div>
+            </div>
+        </div>
+        
+        <div style="border:1px solid #e2e8f0;border-radius:8px;padding:16px;margin-bottom:12px;background:white;">
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+                <strong style="font-size:16px;color:#1e293b;">total_guests
+                  <span style="font-weight:normal;color:#64748b;font-size:12px;">(ks_2samp)</span></strong>
+                <span style="background:#10b981;color:white;padding:3px 10px;border-radius:12px;font-weight:bold;font-size:12px;">PASS</span>
+            </div>
+            <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:8px;font-size:13px;color:#64748b;">
+                <div>p-value: <b style="color:#0f172a;">0.9564</b></div>
+                <div>statistic: <b style="color:#0f172a;">0.0354</b></div>
+                <div>Reference: <b style="color:#0f172a;">2.03 (±0.77)</b></div>
+                <div>Production: <b style="color:#0f172a;">1.98 (±0.70)</b></div>
+            </div>
+        </div>
+        
+        <div style="border:1px solid #e2e8f0;border-radius:8px;padding:16px;margin-bottom:12px;background:white;">
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+                <strong style="font-size:16px;color:#1e293b;">previous_cancellations
+                  <span style="font-weight:normal;color:#64748b;font-size:12px;">(ks_2samp)</span></strong>
+                <span style="background:#10b981;color:white;padding:3px 10px;border-radius:12px;font-weight:bold;font-size:12px;">PASS</span>
+            </div>
+            <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:8px;font-size:13px;color:#64748b;">
+                <div>p-value: <b style="color:#0f172a;">1.0000</b></div>
+                <div>statistic: <b style="color:#0f172a;">0.0144</b></div>
+                <div>Reference: <b style="color:#0f172a;">0.03 (±0.39)</b></div>
+                <div>Production: <b style="color:#0f172a;">0.01 (±0.07)</b></div>
+            </div>
+        </div>
+        
+        <div style="border:1px solid #e2e8f0;border-radius:8px;padding:16px;margin-bottom:12px;background:white;">
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+                <strong style="font-size:16px;color:#1e293b;">booking_changes
+                  <span style="font-weight:normal;color:#64748b;font-size:12px;">(ks_2samp)</span></strong>
+                <span style="background:#10b981;color:white;padding:3px 10px;border-radius:12px;font-weight:bold;font-size:12px;">PASS</span>
+            </div>
+            <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:8px;font-size:13px;color:#64748b;">
+                <div>p-value: <b style="color:#0f172a;">0.4795</b></div>
+                <div>statistic: <b style="color:#0f172a;">0.0588</b></div>
+                <div>Reference: <b style="color:#0f172a;">0.27 (±0.71)</b></div>
+                <div>Production: <b style="color:#0f172a;">0.33 (±0.69)</b></div>
+            </div>
+        </div>
+        
+        <div style="border:1px solid #e2e8f0;border-radius:8px;padding:16px;margin-bottom:12px;background:white;">
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+                <strong style="font-size:16px;color:#1e293b;">total_of_special_requests
+                  <span style="font-weight:normal;color:#64748b;font-size:12px;">(ks_2samp)</span></strong>
+                <span style="background:#10b981;color:white;padding:3px 10px;border-radius:12px;font-weight:bold;font-size:12px;">PASS</span>
+            </div>
+            <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:8px;font-size:13px;color:#64748b;">
+                <div>p-value: <b style="color:#0f172a;">0.9809</b></div>
+                <div>statistic: <b style="color:#0f172a;">0.0324</b></div>
+                <div>Reference: <b style="color:#0f172a;">0.70 (±0.83)</b></div>
+                <div>Production: <b style="color:#0f172a;">0.74 (±0.87)</b></div>
+            </div>
+        </div>
+        
+        <div style="border:1px solid #e2e8f0;border-radius:8px;padding:16px;margin-bottom:12px;background:white;">
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+                <strong style="font-size:16px;color:#1e293b;">days_in_waiting_list
+                  <span style="font-weight:normal;color:#64748b;font-size:12px;">(ks_2samp)</span></strong>
+                <span style="background:#10b981;color:white;padding:3px 10px;border-radius:12px;font-weight:bold;font-size:12px;">PASS</span>
+            </div>
+            <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:8px;font-size:13px;color:#64748b;">
+                <div>p-value: <b style="color:#0f172a;">1.0000</b></div>
+                <div>statistic: <b style="color:#0f172a;">0.0072</b></div>
+                <div>Reference: <b style="color:#0f172a;">0.73 (±9.86)</b></div>
+                <div>Production: <b style="color:#0f172a;">0.57 (±4.77)</b></div>
+            </div>
+        </div>
+        
+        <div style="border:1px solid #e2e8f0;border-radius:8px;padding:16px;margin-bottom:12px;background:white;">
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+                <strong style="font-size:16px;color:#1e293b;">hotel
+                  <span style="font-weight:normal;color:#64748b;font-size:12px;">(chi2_contingency)</span></strong>
+                <span style="background:#10b981;color:white;padding:3px 10px;border-radius:12px;font-weight:bold;font-size:12px;">PASS</span>
+            </div>
+            <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:8px;font-size:13px;color:#64748b;">
+                <div>p-value: <b style="color:#0f172a;">0.3140</b></div>
+                <div>statistic: <b style="color:#0f172a;">1.0139</b></div>
+                <div>Reference: <b style="color:#0f172a;">City Hotel (61%)</b></div>
+                <div>Production: <b style="color:#0f172a;">City Hotel (57%)</b></div>
+            </div>
+        </div>
+        
+        <div style="border:1px solid #e2e8f0;border-radius:8px;padding:16px;margin-bottom:12px;background:white;">
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+                <strong style="font-size:16px;color:#1e293b;">deposit_type
+                  <span style="font-weight:normal;color:#64748b;font-size:12px;">(chi2_contingency)</span></strong>
+                <span style="background:#10b981;color:white;padding:3px 10px;border-radius:12px;font-weight:bold;font-size:12px;">PASS</span>
+            </div>
+            <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:8px;font-size:13px;color:#64748b;">
+                <div>p-value: <b style="color:#0f172a;">0.8040</b></div>
+                <div>statistic: <b style="color:#0f172a;">0.4364</b></div>
+                <div>Reference: <b style="color:#0f172a;">No Deposit (99%)</b></div>
+                <div>Production: <b style="color:#0f172a;">No Deposit (98%)</b></div>
+            </div>
+        </div>
+        
+        <div style="border:1px solid #e2e8f0;border-radius:8px;padding:16px;margin-bottom:12px;background:white;">
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+                <strong style="font-size:16px;color:#1e293b;">market_segment
+                  <span style="font-weight:normal;color:#64748b;font-size:12px;">(chi2_contingency)</span></strong>
+                <span style="background:#10b981;color:white;padding:3px 10px;border-radius:12px;font-weight:bold;font-size:12px;">PASS</span>
+            </div>
+            <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:8px;font-size:13px;color:#64748b;">
+                <div>p-value: <b style="color:#0f172a;">0.9905</b></div>
+                <div>statistic: <b style="color:#0f172a;">1.2183</b></div>
+                <div>Reference: <b style="color:#0f172a;">Online TA (59%)</b></div>
+                <div>Production: <b style="color:#0f172a;">Online TA (57%)</b></div>
+            </div>
+        </div>
+        
+        <div style="border:1px solid #e2e8f0;border-radius:8px;padding:16px;margin-bottom:12px;background:white;">
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+                <strong style="font-size:16px;color:#1e293b;">customer_type
+                  <span style="font-weight:normal;color:#64748b;font-size:12px;">(chi2_contingency)</span></strong>
+                <span style="background:#10b981;color:white;padding:3px 10px;border-radius:12px;font-weight:bold;font-size:12px;">PASS</span>
+            </div>
+            <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:8px;font-size:13px;color:#64748b;">
+                <div>p-value: <b style="color:#0f172a;">0.8861</b></div>
+                <div>statistic: <b style="color:#0f172a;">0.6446</b></div>
+                <div>Reference: <b style="color:#0f172a;">Transient (82%)</b></div>
+                <div>Production: <b style="color:#0f172a;">Transient (82%)</b></div>
+            </div>
+        </div>
+        
+    </div>
+</body>
+</html>
