@@ -154,6 +154,8 @@ Live Demo : https://hotel-mlops-mz7rczfgejkkwxcnbg2o4j.streamlit.app/
 ### Docker
 ```bash
 docker run -p 8501:8501 meghanaparuchuri23/hotel-cancellation-app:latest
+
+Live demo : https://hub.docker.com/repository/docker/meghanaparuchuri23/hotel-cancellation-app/tags/latest/sha256-584c7ebfe9b71bcabd1bc1936f20c9369910843a21454b462d79baa82626ec9a
 ```
 
 ---
